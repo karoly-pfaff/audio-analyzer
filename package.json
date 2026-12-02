@@ -1,6 +1,6 @@
 {
   "name": "@karoly-pfaff/audio-analyzer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Independent offline musical, original-signal, spectrum and quick-tempo PCM analysis.",
   "license": "MIT",
   "author": "Károly Pfaff",

@@ -8,7 +8,7 @@ and quick tempo estimates from decoded PCM.
 Install a supplied package archive in your application:
 
 ```sh
-npm install ./karoly-pfaff-audio-analyzer-0.1.0.tgz
+npm install ./karoly-pfaff-audio-analyzer-0.1.1.tgz
 ```
 
 For a published GitHub Packages version, authenticate with a personal access token (classic)
@@ -18,7 +18,7 @@ user configuration; the project registry mapping contains no token.
 ```sh
 npm login --scope=@karoly-pfaff --auth-type=legacy --registry=https://npm.pkg.github.com
 npm config set @karoly-pfaff:registry=https://npm.pkg.github.com --location=project
-npm install --save-exact @karoly-pfaff/audio-analyzer@0.1.0
+npm install --save-exact @karoly-pfaff/audio-analyzer@0.1.1
 ```
 
 The package uses ESM and includes TypeScript declarations. Supported Node.js versions are

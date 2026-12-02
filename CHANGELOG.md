@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Reuse one sorted feature-channel copy for normalization percentiles, preserving numerical output and algorithm identity.
 

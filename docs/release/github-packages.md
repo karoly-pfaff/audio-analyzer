@@ -3,7 +3,7 @@
 ## Target and package identity
 
 - Repository: `karoly-pfaff/audio-analyzer`, intended to be public.
-- Package: `@karoly-pfaff/audio-analyzer`, version `0.1.0`, intended to be public.
+- Package: `@karoly-pfaff/audio-analyzer`, version `0.1.1`, intended to be public.
 - Registry: `https://npm.pkg.github.com`.
 - License: MIT, provided by the root LICENSE.
 - Documentation target: `https://karoly-pfaff.github.io/audio-analyzer/`.
@@ -35,7 +35,7 @@ needed to qualify this package boundary.
 
 Generated candidates live in ignored artifacts/:
 
-- `karoly-pfaff-audio-analyzer-0.1.0.tgz`: versioned publication archive.
+- `karoly-pfaff-audio-analyzer-0.1.1.tgz`: versioned publication archive.
 - `audio-analyzer.tgz`: identical stable local filename for the integration fixture.
 - `package-report.json`: actual npm file list, integrity, SHA-256 and workflow source commit
   (null for a local candidate).
@@ -50,7 +50,7 @@ resolve to packed files; external imports must use declared runtime dependencies
 ## Repository and workflow setup
 
 Create the public repository and upload the reviewed source when separately authorized. Keep the
-first release commit and v0.1.0 tag aligned. The Library quality workflow checks pull requests,
+release commit and its matching version tag aligned. The Library quality workflow checks pull requests,
 main pushes and manual dispatches with contents:read; it does not publish packages.
 
 The GitHub Packages candidate workflow is manual. Its publish input defaults to false, allowing
@@ -70,10 +70,10 @@ Neither the package candidate nor Library quality workflow publishes the documen
 ## Validate and publish
 
 1. Run the local candidate and quality checks, review the source and upload the intended release commit.
-2. Run GitHub Packages candidate with version=0.1.0 and publish=false. Review its archive report,
+2. Run GitHub Packages candidate with version=0.1.1 and publish=false. Review its archive report,
    consumer results and quality/coverage results.
-3. Create v0.1.0 on the reviewed release commit.
-4. Dispatch that exact tag with version=0.1.0 and publish=true.
+3. Create v0.1.1 on the reviewed release commit.
+4. Dispatch that exact tag with version=0.1.1 and publish=true.
 5. The workflow repeats checks, verifies the tag/repository/version, archive digest and source
    commit, then publishes that exact archive with the latest dist-tag.
 6. In GitHub package settings, verify the repository association and set package visibility to public.
@@ -98,7 +98,7 @@ user-level configuration. Never put the token in a committed project file or a c
 ```sh
 npm login --scope=@karoly-pfaff --auth-type=legacy --registry=https://npm.pkg.github.com
 npm config set @karoly-pfaff:registry=https://npm.pkg.github.com --location=project
-npm install --save-exact @karoly-pfaff/audio-analyzer@0.1.0
+npm install --save-exact @karoly-pfaff/audio-analyzer@0.1.1
 ```
 
 Imports remain the scoped root, /signal, /spectrum and /tempo entries. A registry migration must
