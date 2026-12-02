@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createAnalysisPcm } from '../../contracts/analysisPcm.ts';
 import { extractFrameFeatures } from './extractFrameFeatures.ts';
 import { normalizeFeatureChannels } from './normalizeFeatureChannels.ts';
@@ -28,4 +28,27 @@ it('keeps near-silence from becoming full-scale activity and preserves sparse ge
   samples[11025] = 1;
   const sparse = extractFrameFeatures(createAnalysisPcm(samples), 'b'.repeat(64));
   expect(Math.max(...sparse.channels.energy)).toBeGreaterThan(0.9);
+});
+
+it('sorts each normalized channel once and preserves every caller observation', () => {
+  const values = [0.6, 0.1, 0.9, 0.3, 1, 0.2, 0.5, 0.7, 0.4, 0.8],
+    raw = {
+      rms: values,
+      sub: values,
+      bass: values,
+      mid: values,
+      high: values,
+      centroidHz: values,
+      flux: values,
+      flatness: values,
+    };
+  const before = structuredClone(raw),
+    sort = vi.spyOn(Array.prototype, 'sort');
+  const result = normalizeFeatureChannels(raw),
+    sorts = sort.mock.calls.length;
+  sort.mockRestore();
+  expect(sorts).toBe(7);
+  expect(raw).toEqual(before);
+  expect(result.energy).toEqual(result.bass);
+  expect(result.onsetStrength).toEqual(result.energy);
 });

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Reuse one sorted feature-channel copy for normalization percentiles, preserving numerical output and algorithm identity.
+
 ## 0.1.0
 
 Initial version of @karoly-pfaff/audio-analyzer, licensed under MIT.
